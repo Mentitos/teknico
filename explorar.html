@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <script>
+        if (localStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Teknico — Expertos certificados para tu hogar</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#40484c",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#101d23",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#3b494f",
+                        "secondary": "#536167",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001f28",
+                        "on-primary-container": "#8ed1ea",
+                        "tertiary-fixed-dim": "#fcb97c",
+                        "tertiary-fixed": "#ffdcc0",
+                        "primary-fixed-dim": "#8dd0e9",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#5c3200",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed": "#2d1600",
+                        "secondary-container": "#d6e5ec",
+                        "primary": "#004253",
+                        "on-secondary-container": "#58676d",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#b7eaff",
+                        "tertiary-container": "#784815",
+                        "primary-container": "#005b71",
+                        "on-primary-fixed-variant": "#004e61",
+                        "on-tertiary-fixed-variant": "#693c08",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d6e5ec",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#bfc8cc",
+                        "secondary-fixed-dim": "#bac9d0",
+                        "surface-tint": "#19667d",
+                        "outline": "#70787d",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fdba7d",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-primary": "#8dd0e9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-24">
+
+    <header
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none flex justify-between items-center px-6 py-4">
+        <div class="flex items-center gap-4">
+            <button
+                class="material-symbols-outlined text-[#005B71] hover:bg-slate-100 p-2 rounded-full active:scale-95 duration-200">menu</button>
+            <span
+                class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nico</span></span>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="profile.html"
+                class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border-2 border-primary/10 transition-transform active:scale-95 duration-200">
+                <img alt="Foto de perfil de usuario" class="w-full h-full object-cover"
+                    src="imagenes/humanos/Martina.jpg" />
+            </a>
+        </div>
+    </header>
+    <main class="pt-24 px-6 max-w-7xl mx-auto">
+
+        <section class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-primary tracking-tight leading-tight mb-6">
+                Expertos certificados <br /><span class="text-[#2f6bff]">para tu hogar.</span>
+            </h1>
+            <form onsubmit="event.preventDefault();" class="relative group">
+                <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                    <span class="material-symbols-outlined text-outline">search</span>
+                </div>
+                <input
+                    class="w-full bg-surface-container-low border-none rounded-full py-5 pl-14 pr-6 focus:ring-2 focus:ring-primary/20 text-lg shadow-sm"
+                    placeholder="¿Qué servicio necesitas hoy?" type="text" />
+            </form>
+        </section>
+
+        <section class="mb-14">
+            <div class="flex justify-between items-end mb-6">
+                <h2 class="text-2xl font-bold tracking-tight text-on-surface">Categorías Destacadas</h2>
+                <a class="text-sm font-semibold text-primary uppercase tracking-wider flex items-center gap-1 group"
+                    href="resultados_busqueda.html">
+                    Ver todas <span
+                        class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+                <div onclick="window.location.href='resultados_busqueda.html?cat=plumber'"
+                    class="col-span-2 md:col-span-2 relative h-48 rounded-[2rem] overflow-hidden group bg-primary-container cursor-pointer">
+                    <div class="absolute inset-0 opacity-40 mix-blend-overlay">
+                        <img alt="Plomero trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <span class="material-symbols-outlined mb-2 block text-3xl">plumbing</span>
+                        <h3 class="font-bold text-xl">Plomería</h3>
+                        <p class="text-sm text-white/70">Urgencias 24/7</p>
+                    </div>
+                </div>
+
+                <div onclick="window.location.href='resultados_busqueda.html?cat=gas'"
+                    class="col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col justify-between p-6 cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Gasista trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/gasista.webp" />
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-3xl relative z-10">gas_meter</span>
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-on-surface">Gasista Matriculado</h3>
+                        <span class="text-xs font-bold text-tertiary uppercase tracking-tighter">Certificado</span>
+                    </div>
+                </div>
+
+                <div onclick="window.location.href='resultados_busqueda.html?cat=locksmith'"
+                    class="col-span-1 h-48 rounded-[2rem] bg-secondary-container/30 flex flex-col justify-between p-6 cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Cerrajero trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/cerrajero.jpg" />
+                    </div>
+                    <span class="material-symbols-outlined text-[#004253] text-3xl relative z-10">key</span>
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-on-surface">Cerrajería</h3>
+                        <span class="text-xs font-bold text-on-secondary-container uppercase tracking-tighter">A domicilio</span>
+                    </div>
+                </div>
+
+                <div onclick="window.location.href='resultados_busqueda.html?cat=electrician'"
+                    class="col-span-2 md:col-span-2 relative h-48 rounded-[2rem] overflow-hidden group bg-surface-variant cursor-pointer">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Electricista trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" />
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-between px-10">
+                        <div>
+                            <span class="material-symbols-outlined text-primary text-4xl mb-2">electrical_services</span>
+                            <h3 class="font-bold text-2xl text-primary">Electricidad</h3>
+                        </div>
+                        <div class="text-right text-white md:text-on-background">
+                            <p class="text-sm font-semibold text-primary">150+ Profesionales</p>
+                            <p class="text-xs text-slate-500">En tu zona hoy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div onclick="window.location.href='resultados_busqueda.html?cat=painter'"
+                    class="col-span-1 md:col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col items-center justify-center gap-3 p-4 text-center cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Pintor trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/pintor.jpg" />
+                    </div>
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm relative z-10">
+                        <span class="material-symbols-outlined text-primary">format_paint</span>
+                    </div>
+                    <h3 class="font-bold text-sm relative z-10 text-on-surface">Pintura</h3>
+                </div>
+
+                <div onclick="window.location.href='resultados_busqueda.html?cat=hvac'"
+                    class="col-span-1 md:col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col items-center justify-center gap-3 p-4 text-center cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Aire acondicionado trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/aire%20acondicionado.jpg" />
+                    </div>
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm relative z-10">
+                        <span class="material-symbols-outlined text-primary">ac_unit</span>
+                    </div>
+                    <h3 class="font-bold text-sm relative z-10 text-on-surface">HVAC / Aire Aco.</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold tracking-tight text-on-surface">Técnicos en tu zona</h2>
+                    <p class="text-outline text-sm">Verificados y recomendados por vecinos</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Ficha 1: Carlos Ruiz -->
+                <div onclick="window.location.href='detalle.html?id=carlos'"
+                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow cursor-pointer">
+                    <div class="flex items-start gap-5">
+                        <div class="relative w-28 h-28 flex-shrink-0">
+                            <div class="w-full h-full rounded-xl bg-surface-container-highest overflow-hidden">
+                                <img alt="Carlos Ruiz" class="w-full h-full object-cover"
+                                    src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=200&h=200&fit=crop&crop=face" />
+                            </div>
+                            <div
+                                class="absolute -top-2 -right-2 bg-white/80 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                                <span class="material-symbols-outlined text-[14px] text-tertiary"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-[12px] font-bold text-on-surface">4.9</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 pt-1">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg text-primary">Carlos Ruiz</h3>
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Plomero Especialista</p>
+                                </div>
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-sm text-slate-400">location_on</span>
+                                <span class="text-xs text-slate-500 font-medium">A 1.2 km de distancia</span>
+                            </div>
+                            <div class="flex gap-2 flex-wrap">
+                                <span
+                                    class="px-3 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-on-surface-variant">Calefones</span>
+                                <span
+                                    class="px-3 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-on-surface-variant">Drenajes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="event.stopPropagation(); window.location.href='otrapantalla.html?id=carlos'"
+                            class="flex-1 py-3 bg-gradient-to-r from-primary to-[#2f6bff] text-white font-bold rounded-xl active:scale-95 duration-200 text-sm">Agendar Cita</button>
+                        <button onclick="event.stopPropagation(); window.location.href='detalle.html?id=carlos'"
+                            class="px-4 bg-surface-container-low text-primary rounded-xl active:scale-95 duration-200 font-bold hover:bg-slate-200">
+                            Perfil
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ficha 2: Marta Jimenez -->
+                <div onclick="window.location.href='detalle.html?id=marta'"
+                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow cursor-pointer">
+                    <div class="flex items-start gap-5">
+                        <div class="relative w-28 h-28 flex-shrink-0">
+                            <div class="w-full h-full rounded-xl bg-surface-container-highest overflow-hidden">
+                                <img alt="Marta Jimenez" class="w-full h-full object-cover"
+                                    src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=200&h=200&fit=crop&crop=face" />
+                            </div>
+                            <div
+                                class="absolute -top-2 -right-2 bg-white/80 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                                <span class="material-symbols-outlined text-[14px] text-tertiary"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-[12px] font-bold text-on-surface">4.8</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 pt-1">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg text-primary">Marta Jimenez</h3>
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Electricista Matriculada</p>
+                                </div>
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-sm text-slate-400">location_on</span>
+                                <span class="text-xs text-slate-500 font-medium">A 0.8 km de distancia</span>
+                            </div>
+                            <div class="flex gap-2 flex-wrap">
+                                <span
+                                    class="px-3 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-on-surface-variant">Tableros</span>
+                                <span
+                                    class="px-3 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-on-surface-variant">Domótica</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="event.stopPropagation(); window.location.href='otrapantalla.html?id=marta'"
+                            class="flex-1 py-3 bg-gradient-to-r from-primary to-[#2f6bff] text-white font-bold rounded-xl active:scale-95 duration-200 text-sm">Agendar Cita</button>
+                        <button onclick="event.stopPropagation(); window.location.href='detalle.html?id=marta'"
+                            class="px-4 bg-surface-container-low text-primary rounded-xl active:scale-95 duration-200 font-bold hover:bg-slate-200">
+                            Perfil
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ficha 3: Ricardo Sosa -->
+                <div onclick="window.location.href='detalle.html?id=ricardo'"
+                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow cursor-pointer">
+                    <div class="flex items-start gap-5">
+                        <div class="relative w-28 h-28 flex-shrink-0">
+                            <div class="w-full h-full rounded-xl bg-surface-container-highest overflow-hidden">
+                                <img alt="Ricardo Sosa" class="w-full h-full object-cover"
+                                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face" />
+                            </div>
+                            <div
+                                class="absolute -top-2 -right-2 bg-white/80 backdrop-blur-md px-2 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                                <span class="material-symbols-outlined text-[14px] text-tertiary"
+                                    style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="text-[12px] font-bold text-on-surface">5.0</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 pt-1">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg text-primary">Ricardo Sosa</h3>
+                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Gasista / Calefacción</p>
+                                </div>
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-sm text-slate-400">location_on</span>
+                                <span class="text-xs text-slate-500 font-medium">A 2.5 km de distancia</span>
+                            </div>
+                            <div class="flex gap-2 flex-wrap">
+                                <span
+                                    class="px-3 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-on-surface-variant">Calderas</span>
+                                <span
+                                    class="px-3 py-1 bg-surface-container text-[10px] font-bold uppercase rounded-full text-on-surface-variant">Habilitaciones</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="event.stopPropagation(); window.location.href='otrapantalla.html?id=ricardo'"
+                            class="flex-1 py-3 bg-gradient-to-r from-primary to-[#2f6bff] text-white font-bold rounded-xl active:scale-95 duration-200 text-sm">Agendar Cita</button>
+                        <button onclick="event.stopPropagation(); window.location.href='detalle.html?id=ricardo'"
+                            class="px-4 bg-surface-container-low text-primary rounded-xl active:scale-95 duration-200 font-bold hover:bg-slate-200">
+                            Perfil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="bg-primary p-8 md:p-12 rounded-[2rem] relative overflow-hidden text-white shadow-xl">
+                <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-4">Trabajos 100% Asegurados</h2>
+                        <p class="text-white/80 text-lg mb-8">Todos los servicios contratados a través de
+                            Teknico cuentan con garantía extendida y seguro de responsabilidad civil.</p>
+                        <div class="flex gap-6">
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+                                    <span class="material-symbols-outlined">shield</span>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Garantía</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+                                    <span class="material-symbols-outlined">lock</span>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Seguridad</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+                                    <span class="material-symbols-outlined">support_agent</span>
+                                </div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Soporte</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 backdrop-blur-2xl p-6 rounded-3xl border border-white/10 shadow-2xl">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center">
+                                <span class="material-symbols-outlined text-tertiary">workspace_premium</span>
+                            </div>
+                            <h4 class="font-bold text-lg text-white">Certificación Teknico</h4>
+                        </div>
+                        <p class="text-sm text-white/70 mb-6 font-medium">Solo el 15% de los aplicantes superan nuestro riguroso
+                            proceso de validación de identidad y antecedentes técnicos.</p>
+                        <button
+                            class="w-full py-4 bg-white text-primary font-extrabold uppercase tracking-widest rounded-xl hover:bg-slate-100 transition-colors active:scale-95 duration-200">
+                            Más Información
+                        </button>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-[#005B71] rounded-full blur-[100px] opacity-50">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botón flotante para solicitar rápidamente -->
+    <button onclick="window.location.href='otrapantalla.html'"
+        class="fixed bottom-24 right-6 w-16 h-16 bg-gradient-to-br from-primary to-[#2f6bff] text-white rounded-full shadow-2xl flex items-center justify-center z-50 active:scale-90 transition-transform">
+        <span class="material-symbols-outlined text-3xl">add</span>
+    </button>
+
+    <!-- Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-6 bg-white/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-12px_40px_rgba(25,28,29,0.06)] border-t border-slate-100">
+        <a class="flex flex-col items-center justify-center bg-[#005B71]/10 text-[#004253] rounded-xl px-4 py-1.5 active:scale-90 transition-transform"
+            href="explorar.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Explorar</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="mapa.html">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Mi Perfil</span>
+        </a>
+    </nav>
+</body>
+
+</html>
