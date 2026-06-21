@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <script>
+        if (localStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mi Perfil — Teknico</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#40484c",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#101d23",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#3b494f",
+                        "secondary": "#536167",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001f28",
+                        "on-primary-container": "#8ed1ea",
+                        "tertiary-fixed-dim": "#fcb97c",
+                        "tertiary-fixed": "#ffdcc0",
+                        "primary-fixed-dim": "#8dd0e9",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#5c3200",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed": "#2d1600",
+                        "secondary-container": "#d6e5ec",
+                        "primary": "#004253",
+                        "on-secondary-container": "#58676d",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#b7eaff",
+                        "tertiary-container": "#784815",
+                        "primary-container": "#005b71",
+                        "on-primary-fixed-variant": "#004e61",
+                        "on-tertiary-fixed-variant": "#693c08",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d6e5ec",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#bfc8cc",
+                        "secondary-fixed-dim": "#bac9d0",
+                        "surface-tint": "#19667d",
+                        "outline": "#70787d",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fdba7d",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-primary": "#8dd0e9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-24">
+
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm">
+        <div class="flex justify-between items-center px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button
+                    onclick="window.location.href='index.html'"
+                    class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors active:scale-95 duration-200">arrow_back</button>
+                <h1 class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nico</span></h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="logout()" class="text-sm font-bold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-full transition-all">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 px-6 max-w-2xl mx-auto">
+
+        <!-- Perfil Hero -->
+        <section class="bg-primary text-white p-8 rounded-[2rem] shadow-xl overflow-hidden relative mb-8">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary to-[#2f6bff] opacity-45"></div>
+            <div class="relative z-10 flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white/40 flex items-center justify-center mb-4 select-none shadow-inner relative bg-white/20">
+                    <div id="profile-initials" class="absolute inset-0 flex items-center justify-center text-4xl font-headline font-black hidden">
+                        MR
+                    </div>
+                    <img id="profile-img" class="w-full h-full object-cover hidden" src="imagenes/humanos/Martina.jpg" alt="Foto de perfil" />
+                </div>
+                <h2 id="profile-name" class="text-3xl font-headline font-extrabold tracking-tight text-white">Martina Roldán</h2>
+                <p id="profile-email" class="text-white/80 text-sm mt-1 font-medium">martina@correo.com</p>
+                
+                <div class="flex gap-4 mt-6 w-full justify-center">
+                    <div class="bg-white/10 backdrop-blur px-5 py-3 rounded-2xl flex-1 max-w-[120px]">
+                        <span class="block text-2xl font-headline font-black text-white">12</span>
+                        <span class="text-[9px] uppercase tracking-wider text-white/75 font-bold">Servicios</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur px-5 py-3 rounded-2xl flex-1 max-w-[120px]">
+                        <span class="block text-2xl font-headline font-black text-white">4.8</span>
+                        <span class="text-[9px] uppercase tracking-wider text-white/75 font-bold">Tu Rating</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur px-5 py-3 rounded-2xl flex-1 max-w-[120px]">
+                        <span class="block text-2xl font-headline font-black text-white">2</span>
+                        <span class="text-[9px] uppercase tracking-wider text-white/75 font-bold">Favoritos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuenta e historial -->
+        <section class="mb-10 space-y-6">
+            <h3 class="text-xl font-bold font-headline text-primary mb-4">Ajustes de Cuenta</h3>
+            
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 divide-y divide-slate-100">
+                <div class="flex items-center gap-4 py-4 cursor-pointer hover:bg-slate-50/50 px-2 rounded-2xl transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2f6bff] flex items-center justify-center">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-on-background">Datos personales</h4>
+                        <p class="text-xs text-slate-400">Gestioná tu nombre, dirección y contactos</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                </div>
+
+                <div class="flex items-center gap-4 py-4 cursor-pointer hover:bg-slate-50/50 px-2 rounded-2xl transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2f6bff] flex items-center justify-center">
+                        <span class="material-symbols-outlined">payments</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-on-background">Métodos de pago</h4>
+                        <p class="text-xs text-slate-400">Tarjetas guardadas y billeteras virtuales</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                </div>
+
+                <div onclick="window.location.href='mapa.html'" class="flex items-center gap-4 py-4 cursor-pointer hover:bg-slate-50/50 px-2 rounded-2xl transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2f6bff] flex items-center justify-center">
+                        <span class="material-symbols-outlined">history</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-on-background">Historial de servicios</h4>
+                        <p class="text-xs text-slate-400">Revisá todos tus pedidos anteriores</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                </div>
+
+                <div class="flex items-center gap-4 py-4 cursor-pointer hover:bg-slate-50/50 px-2 rounded-2xl transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2f6bff] flex items-center justify-center">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-on-background">Notificaciones</h4>
+                        <p class="text-xs text-slate-400">Alertas de técnicos y novedades</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                </div>
+
+                <div class="flex items-center gap-4 py-4 cursor-pointer hover:bg-slate-50/50 px-2 rounded-2xl transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2f6bff] flex items-center justify-center">
+                        <span class="material-symbols-outlined">support_agent</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-on-background">Ayuda y soporte</h4>
+                        <p class="text-xs text-slate-400">Preguntas frecuentes y canal de ayuda</p>
+                    </div>
+                    <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                </div>
+
+                <div onclick="logout()" class="flex items-center gap-4 py-4 cursor-pointer hover:bg-red-50/50 px-2 rounded-2xl transition-colors">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined">logout</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-red-600">Cerrar sesión</h4>
+                        <p class="text-xs text-red-400">Salir de tu cuenta actual</p>
+                    </div>
+                    <span class="material-symbols-outlined text-red-400">chevron_right</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-6 bg-white/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-12px_40px_rgba(25,28,29,0.06)] border-t border-slate-100">
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="index.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Explorar</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="mapa.html">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="#">
+            <span class="material-symbols-outlined">verified_user</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguridad</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-[#005B71]/10 text-[#004253] rounded-xl px-4 py-1.5 active:scale-90 transition-transform"
+            href="profile.html">
+            <span class="material-symbols-outlined fill-icon">person</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Mi Perfil</span>
+        </a>
+    </nav>
+    <script>
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Cargar email y nombre dinámicamente
+        const userEmail = localStorage.getItem('userEmail') || 'martina@correo.com';
+        document.getElementById('profile-email').innerText = userEmail;
+
+        const profileImg = document.getElementById('profile-img');
+        const profileInitials = document.getElementById('profile-initials');
+
+        if (userEmail.toLowerCase().startsWith('martina')) {
+            document.getElementById('profile-name').innerText = 'Martina Roldán';
+            profileImg.classList.remove('hidden');
+            profileInitials.classList.add('hidden');
+        } else {
+            // Generar nombre e iniciales basados en el correo
+            const namePart = userEmail.split('@')[0];
+            const displayName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+            document.getElementById('profile-name').innerText = displayName;
+            
+            profileImg.classList.add('hidden');
+            profileInitials.classList.remove('hidden');
+            profileInitials.innerText = displayName.substring(0, 2).toUpperCase();
+        }
+    </script>
+</body>
+
+</html>

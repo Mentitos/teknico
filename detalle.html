@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <script>
+        if (localStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Perfil Profesional - Teknico</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#40484c",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#101d23",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#3b494f",
+                        "secondary": "#536167",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001f28",
+                        "on-primary-container": "#8ed1ea",
+                        "tertiary-fixed-dim": "#fcb97c",
+                        "tertiary-fixed": "#ffdcc0",
+                        "primary-fixed-dim": "#8dd0e9",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#5c3200",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed": "#2d1600",
+                        "secondary-container": "#d6e5ec",
+                        "primary": "#004253",
+                        "on-secondary-container": "#58676d",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#b7eaff",
+                        "tertiary-container": "#784815",
+                        "primary-container": "#005b71",
+                        "on-primary-fixed-variant": "#004e61",
+                        "on-tertiary-fixed-variant": "#693c08",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d6e5ec",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#bfc8cc",
+                        "secondary-fixed-dim": "#bac9d0",
+                        "surface-tint": "#19667d",
+                        "outline": "#70787d",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fdba7d",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-primary": "#8dd0e9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .masonry-item-large {
+            grid-row: span 2;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body text-on-background pb-24">
+
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm transition-colors duration-200">
+        <div class="flex justify-between items-center px-6 py-4 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-4">
+                <button
+                    onclick="window.location.href='resultados_busqueda.html'"
+                    class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors active:scale-95 duration-200">arrow_back</button>
+                <span
+                    class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nico</span></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="profile.html">
+                    <img alt="Perfil del usuario" class="w-10 h-10 rounded-full object-cover active:scale-95 duration-200"
+                        src="imagenes/humanos/Martina.jpg" />
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="mt-20 max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+
+        <div class="relative py-8 flex flex-col md:flex-row gap-8 items-start">
+            <div class="w-full md:w-1/3 shrink-0 flex justify-center">
+                <div class="bg-surface-container-lowest rounded-full p-2 relative inline-block shadow-md max-w-[280px]">
+                    <img id="artisan-img" alt="Foto del profesional" class="w-full aspect-square object-cover rounded-full"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuKqHJfuwpzxHzhR06tlpCBRWwrsxbDn2KOQPVIftnxS9HJtiRAEw8zjyaSoBsewXLkDLCh348GFV96w9qAR4dEsZ8bfHIzndnEw-XABw0VWmr65dmkOeY0YNNAdIgmvr77hwVEP48sc_0jIe-JBebrm7cZI4JUXWnaPUGbLymFkV8VTo2hCkjfz3oiSCgGPm_dKF33EVY1TbS2pFn0BCUR5he1vSwkVJVGkOXKeKexJqwSsxMwjtmy1nIXRJLxhK6h21WlXxmLS17" />
+                    <div
+                        class="absolute top-4 right-4 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm border border-white/40">
+                        <span class="material-symbols-outlined text-tertiary text-sm"
+                            style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span id="artisan-rating" class="font-headline font-bold text-sm text-primary">4.9</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 space-y-6">
+                <div>
+                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                        <span
+                            class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-label">Verificado</span>
+                        <span id="artisan-specialty"
+                            class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-label">Plomero Especialista</span>
+                    </div>
+                    <h1 id="artisan-name" class="text-4xl md:text-5xl font-headline font-extrabold text-primary tracking-tight">Roberto Méndez</h1>
+                    <p id="artisan-subtitle" class="text-lg text-slate-500 mt-2 font-medium">Especialista en Instalaciones de Gas &amp; Termomecánica</p>
+                </div>
+                <div class="bg-surface-container-low p-6 rounded-3xl space-y-4">
+                    <h3 class="font-headline font-bold text-primary uppercase text-xs tracking-widest">Biografía Profesional</h3>
+                    <p id="artisan-bio" class="text-on-surface-variant leading-relaxed">
+                        Con más de 15 años de trayectoria en el sector, me especializo en soluciones integrales para hogares y empresas. Mi enfoque se basa en la precisión y el cumplimiento estricto de las normas de seguridad. Cada proyecto es una oportunidad para demostrar que el oficio se eleva con profesionalismo y atención al detalle.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/10 shadow-sm text-center md:text-left">
+                        <span
+                            class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-1">Experiencia</span>
+                        <span id="artisan-exp" class="text-xl font-headline font-bold text-primary">15+ Años</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/10 shadow-sm text-center md:text-left">
+                        <span
+                            class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-1">Trabajos</span>
+                        <span id="artisan-jobs" class="text-xl font-headline font-bold text-primary">450+ Éxitos</span>
+                    </div>
+                    <div class="bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/10 shadow-sm text-center md:text-left">
+                        <span
+                            class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-1">Ubicación</span>
+                        <span id="artisan-loc" class="text-xl font-headline font-bold text-primary">CABA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-12">
+            <div class="flex justify-between items-end mb-8">
+                <h2 class="text-3xl font-headline font-extrabold text-primary tracking-tight">Galería de Proyectos</h2>
+                <button
+                    class="text-primary font-bold text-sm flex items-center gap-2 hover:translate-x-1 transition-transform">
+                    Ver todos <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+            <div class="masonry-grid">
+                <div class="masonry-item-large overflow-hidden rounded-[2rem] group h-64 md:h-96">
+                    <img alt="Trabajo en tuberías de cobre"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=800&fit=crop" />
+                </div>
+                <div class="overflow-hidden rounded-[2rem] group h-32 md:h-46">
+                    <img alt="Instalación de gas"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=300&fit=crop" />
+                </div>
+                <div class="overflow-hidden rounded-[2rem] group h-32 md:h-46">
+                    <img alt="Arreglo de herramientas"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        src="https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=400&h=300&fit=crop" />
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-16 bg-primary-container text-white p-8 md:p-12 rounded-[2rem] relative overflow-hidden shadow-lg">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl">
+            </div>
+            <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                <div class="bg-white/10 p-6 rounded-full backdrop-blur-sm border border-white/10">
+                    <span class="material-symbols-outlined text-6xl text-on-primary-container">verified</span>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-headline font-bold mb-2">Credenciales Verificadas</h3>
+                    <p class="text-on-primary-container max-w-md">Este profesional posee la certificación técnica validada y seguro vigente, habiendo superado los rigurosos filtros de calidad de Teknico.</p>
+                    <div class="mt-4 flex gap-4">
+                        <div
+                            class="flex items-center gap-2 text-xs font-label uppercase tracking-widest bg-white/20 px-4 py-2 rounded-full">
+                            ID: 459382-GT
+                        </div>
+                        <div
+                            class="flex items-center gap-2 text-xs font-label uppercase tracking-widest bg-white/20 px-4 py-2 rounded-full">
+                            VENCE: 12/26
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-16 mb-12">
+            <div class="flex items-center justify-between mb-10">
+                <div>
+                    <h2 class="text-3xl font-headline font-extrabold text-primary tracking-tight">Reseñas de Clientes</h2>
+                    <p class="text-slate-500 mt-1">Basado en reseñas reales de vecinos</p>
+                </div>
+                <div class="text-right">
+                    <div id="review-avg-rating" class="text-4xl font-headline font-black text-primary">4.9</div>
+                    <div class="flex gap-0.5 justify-end text-gold">
+                        <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <div class="bg-surface-container-low p-6 rounded-[2rem] border-l-4 border-primary">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img alt="Foto de Luciana" class="w-12 h-12 rounded-full object-cover"
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" />
+                        <div>
+                            <h4 class="font-headline font-bold text-on-surface">Luciana G.</h4>
+                            <span class="text-xs text-slate-400">Hace 2 días</span>
+                        </div>
+                        <div
+                            class="ml-auto bg-surface-container-lowest px-2 py-1 rounded-full flex items-center gap-1 border border-outline-variant/10">
+                            <span class="material-symbols-outlined text-tertiary text-[12px]"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs font-bold text-primary">5.0</span>
+                        </div>
+                    </div>
+                    <p class="text-on-surface-variant italic">"Excelente profesional. Puntual, ordenado y muy explicativo con el problema técnico que tenía. Lo recomiendo totalmente."</p>
+                </div>
+
+                <div class="bg-surface-container-low p-6 rounded-[2rem]">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img alt="Foto de Marcos" class="w-12 h-12 rounded-full object-cover"
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" />
+                        <div>
+                            <h4 class="font-headline font-bold text-on-surface">Marcos D.</h4>
+                            <span class="text-xs text-slate-400">Hace 1 semana</span>
+                        </div>
+                        <div
+                            class="ml-auto bg-surface-container-lowest px-2 py-1 rounded-full flex items-center gap-1 border border-outline-variant/10">
+                            <span class="material-symbols-outlined text-tertiary text-[12px]"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-xs font-bold text-primary">4.8</span>
+                        </div>
+                    </div>
+                    <p class="text-on-surface-variant italic">"Impecable el trabajo. Se nota que sabe muchísimo y me dejó todo funcionando de diez. Muy confiable."</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="fixed bottom-0 left-0 w-full z-40 p-4 md:p-6 flex justify-center pointer-events-none">
+        <div class="w-full max-w-2xl pointer-events-auto flex gap-4">
+            <button
+                id="videocall-btn"
+                onclick="startVideoCall()"
+                class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-4 md:py-5 rounded-full shadow-[0_12px_40px_rgba(16,185,129,0.25)] flex items-center justify-center gap-2 active:scale-95 transition-all group">
+                <span class="material-symbols-outlined">videocam</span>
+                <span class="font-headline font-extrabold text-sm md:text-base uppercase tracking-widest">Videollamada</span>
+            </button>
+            <button
+                id="request-service-btn"
+                onclick="requestService()"
+                class="flex-[2] bg-gradient-to-r from-primary to-[#2f6bff] text-white py-4 md:py-5 rounded-full shadow-[0_12px_40px_rgba(25,28,29,0.25)] flex items-center justify-center gap-3 active:scale-95 transition-all group">
+                <span class="font-headline font-extrabold text-sm md:text-base uppercase tracking-widest">Solicitar Servicio</span>
+                <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">bolt</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div id="videocall-modal" class="fixed inset-0 z-50 bg-black/95 hidden flex flex-col justify-between p-6">
+        <!-- Header -->
+        <div class="flex justify-between items-center text-white z-10">
+            <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 bg-red-600 rounded-full animate-ping"></span>
+                <span class="text-sm font-semibold tracking-wider uppercase font-label">Diagnóstico Online</span>
+            </div>
+            <div class="bg-white/10 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold" id="videocall-timer">
+                00:00
+            </div>
+        </div>
+
+        <!-- Camera Area -->
+        <div class="flex-grow flex items-center justify-center relative my-6 rounded-[2rem] overflow-hidden bg-slate-900 border border-white/10 shadow-inner">
+            <!-- Main stream: Technician -->
+            <img id="videocall-artisan-img" class="w-full h-full object-cover grayscale-[10%]" src="" alt="Cámara del técnico" />
+            <div class="absolute bottom-4 left-4 bg-black/60 backdrop-blur px-3 py-1.5 rounded-xl text-white text-xs font-bold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-xs text-[#2f6bff]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                <span id="videocall-artisan-name">Técnico</span>
+            </div>
+
+            <!-- Picture-in-picture stream: Customer Martina -->
+            <div class="absolute top-4 right-4 w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-white/20 shadow-lg bg-slate-800">
+                <img class="w-full h-full object-cover" src="imagenes/humanos/Martina.jpg" alt="Tu cámara" />
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center items-center gap-6 pb-6 z-10">
+            <button onclick="toggleMute()" id="mic-btn" class="w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition-all text-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="mic-icon">mic</span>
+            </button>
+            <button onclick="endVideoCall()" class="w-16 h-16 rounded-full bg-red-600 hover:bg-red-700 active:scale-90 transition-all text-white flex items-center justify-center shadow-lg shadow-red-600/30">
+                <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">call_end</span>
+            </button>
+            <button onclick="toggleVideo()" id="video-btn" class="w-14 h-14 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 transition-all text-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl" id="video-icon">videocam</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-6 bg-white/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-12px_40px_rgba(25,28,29,0.06)] border-t border-slate-100">
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="index.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Explorar</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="mapa.html">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="#">
+            <span class="material-symbols-outlined">verified_user</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguridad</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Mi Perfil</span>
+        </a>
+    </nav>
+
+    <!-- Script para dinámicamente cambiar de profesional -->
+    <script>
+        const PROFESSIONALS = {
+            roberto: {
+                name: "Roberto Méndez",
+                specialty: "Gasista Matriculado",
+                subtitle: "Especialista en Instalaciones de Gas & Termomecánica",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDuKqHJfuwpzxHzhR06tlpCBRWwrsxbDn2KOQPVIftnxS9HJtiRAEw8zjyaSoBsewXLkDLCh348GFV96w9qAR4dEsZ8bfHIzndnEw-XABw0VWmr65dmkOeY0YNNAdIgmvr77hwVEP48sc_0jIe-JBebrm7cZI4JUXWnaPUGbLymFkV8VTo2hCkjfz3oiSCgGPm_dKF33EVY1TbS2pFn0BCUR5he1vSwkVJVGkOXKeKexJqwSsxMwjtmy1nIXRJLxhK6h21WlXxmLS17",
+                rating: "4.9",
+                bio: "Con más de 15 años de trayectoria en el sector, me especializo en soluciones integrales de gas y termomecánica para hogares y empresas. Mi enfoque se basa en la precisión y el cumplimiento estricto de las normas de seguridad. Cada proyecto es una oportunidad para demostrar que el oficio se eleva con profesionalismo y atención al detalle.",
+                exp: "15+ Años",
+                jobs: "450+ Éxitos",
+                loc: "CABA"
+            },
+            carlos: {
+                name: "Carlos Ruiz",
+                specialty: "Plomero Especialista",
+                subtitle: "Instalación de griferías, cañerías y detección de fugas",
+                img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=400&fit=crop&crop=face",
+                rating: "4.9",
+                bio: "Especialista certificado en plomería residencial y comercial. Reparación de fugas, mantenimiento de cañerías e instalación de grifería y sanitarios de alta gama. Trabajo con garantía y un servicio de respuesta rápida para urgencias 24/7.",
+                exp: "12 Años",
+                jobs: "340+ Éxitos",
+                loc: "A 1.2 km"
+            },
+            marta: {
+                name: "Marta Jimenez",
+                specialty: "Electricista Matriculada",
+                subtitle: "Instalaciones de tableros, cableados y automatización",
+                img: "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=400&h=400&fit=crop&crop=face",
+                rating: "4.8",
+                bio: "Electricista certificada. Instalaciones y reparaciones domésticas e industriales. Cableado completo, tableros eléctricos, iluminación LED y automatización del hogar (domótica). Garantía de seguridad en cada instalación.",
+                exp: "8 Años",
+                jobs: "190+ Éxitos",
+                loc: "A 0.8 km"
+            },
+            ricardo: {
+                name: "Ricardo Sosa",
+                specialty: "Gasista / Calefacción",
+                subtitle: "Habilitaciones reglamentarias y service de calderas",
+                img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face",
+                rating: "5.0",
+                bio: "Gasista matriculado de primera categoría. Reparación de estufas, calderas, termotanques e instalaciones reglamentarias aprobadas por Metrogas. Más de 10 años brindando confianza y seguridad a mis vecinos.",
+                exp: "10 Años",
+                jobs: "220+ Éxitos",
+                loc: "A 2.5 km"
+            },
+            lucia: {
+                name: "Lucía Torres",
+                specialty: "Matriculada A1",
+                subtitle: "Plomera y refacciones sanitarias de diseño",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDWN6FXoaw6vvaa7hWmtRbq7GPdOm7wtDtn24V9mC_GfynynD8sNh3G9LgIJ8Y5e7z8rDcuaT2hhvodSFnxJFHIqUDtkGrstHSO8Z3NRSMK_-bKZw0-YyuYpj1Hn-PZ_EspKUDZcPReNTyPmTk3Emg8UWHlCOfxkq7_RfA8UAym3UngG8W9diIcCiAnc8c37fruZhKddkm6VyGM0OKiPUku7Jg_LgcdRxFUhYGNukhAdhxSbMczc5JmThCzpHOH8ZQV50NZS4wTTvhA",
+                rating: "4.8",
+                bio: "Profesional de plomería y refacciones sanitarias con foco en diseño de baños y cocinas modernas. Especializada en la instalación de griferías premium, sistemas de ahorro de agua y griferías empotradas.",
+                exp: "8 Años",
+                jobs: "180+ Éxitos",
+                loc: "CABA"
+            },
+            julian: {
+                name: "Julian Esposito",
+                specialty: "Plomero Urgencias",
+                subtitle: "Termografía y detección digital de fugas",
+                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCOdvdiGodRfONBL_iNlsokWJiTbuM8kgU9pZIgzDXv6N6BJ4_Nu1FP3gF0LdE6_MQY02hNM_uBEQb-bU5K9d6U7MV4m5XKX74TStn4bMF7MGWOI6na2qudeeLp4evxOrAc_abCpyaMm_uFms3d3Uy5QcIE5bJ9w5hWTYx0EQzNHg2k-t3TVzVUdUjVo65FENHdLhduk7zXXS2wluu2TVEYQjtaFrOT5lupD3Fm2RqJmyAj24RnGo9ByX3gxYHXQrWxW_FmVk_BCUke",
+                rating: "4.7",
+                bio: "Especialista en emergencias de plomería 24/7 y detección de filtraciones por termografía digital. Soluciones inmediatas con equipamiento de última generación, sin necesidad de romper paredes.",
+                exp: "15 Años",
+                jobs: "500+ Éxitos",
+                loc: "CABA"
+            }
+        };
+
+        // Leer parámetro id de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id') || 'roberto';
+
+        if (PROFESSIONALS[id]) {
+            const data = PROFESSIONALS[id];
+            document.getElementById('artisan-name').innerText = data.name;
+            document.getElementById('artisan-specialty').innerText = data.specialty;
+            document.getElementById('artisan-subtitle').innerText = data.subtitle;
+            document.getElementById('artisan-img').src = data.img;
+            document.getElementById('artisan-rating').innerText = data.rating;
+            document.getElementById('review-avg-rating').innerText = data.rating;
+            document.getElementById('artisan-bio').innerText = data.bio;
+            document.getElementById('artisan-exp').innerText = data.exp;
+            document.getElementById('artisan-jobs').innerText = data.jobs;
+            document.getElementById('artisan-loc').innerText = data.loc;
+        }
+
+        function requestService() {
+            window.location.href = `otrapantalla.html?id=${id}`;
+        }
+
+        let timerInterval;
+        let timerSeconds = 0;
+        let isMuted = false;
+        let isVideoOff = false;
+
+        function startVideoCall() {
+            if (PROFESSIONALS[id]) {
+                document.getElementById('videocall-artisan-img').src = PROFESSIONALS[id].img;
+                document.getElementById('videocall-artisan-name').innerText = PROFESSIONALS[id].name;
+            }
+            
+            const modal = document.getElementById('videocall-modal');
+            modal.classList.remove('hidden');
+            
+            timerSeconds = 0;
+            document.getElementById('videocall-timer').innerText = "00:00";
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+                const secs = String(timerSeconds % 60).padStart(2, '0');
+                document.getElementById('videocall-timer').innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function endVideoCall() {
+            const modal = document.getElementById('videocall-modal');
+            modal.classList.add('hidden');
+            clearInterval(timerInterval);
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const micBtn = document.getElementById('mic-btn');
+            const micIcon = document.getElementById('mic-icon');
+            if (isMuted) {
+                micBtn.classList.remove('bg-white/15');
+                micBtn.classList.add('bg-red-600/30', 'text-red-500');
+                micIcon.innerText = 'mic_off';
+            } else {
+                micBtn.classList.remove('bg-red-600/30', 'text-red-500');
+                micBtn.classList.add('bg-white/15');
+                micIcon.innerText = 'mic';
+            }
+        }
+
+        function toggleVideo() {
+            isVideoOff = !isVideoOff;
+            const videoBtn = document.getElementById('video-btn');
+            const videoIcon = document.getElementById('video-icon');
+            if (isVideoOff) {
+                videoBtn.classList.remove('bg-white/15');
+                videoBtn.classList.add('bg-red-600/30', 'text-red-500');
+                videoIcon.innerText = 'videocam_off';
+            } else {
+                videoBtn.classList.remove('bg-red-600/30', 'text-red-500');
+                videoBtn.classList.add('bg-white/15');
+                videoIcon.innerText = 'videocam';
+            }
+        }
+    </script>
+</body>
+
+</html>

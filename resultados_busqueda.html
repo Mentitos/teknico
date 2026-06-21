@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <script>
+        if (localStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Resultados de búsqueda - Teknico</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Plus+Jakarta+Sans:wght@200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#40484c",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#101d23",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#3b494f",
+                        "secondary": "#536167",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001f28",
+                        "on-primary-container": "#8ed1ea",
+                        "tertiary-fixed-dim": "#fcb97c",
+                        "tertiary-fixed": "#ffdcc0",
+                        "primary-fixed-dim": "#8dd0e9",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#5c3200",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-fixed": "#2d1600",
+                        "secondary-container": "#d6e5ec",
+                        "primary": "#004253",
+                        "on-secondary-container": "#58676d",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary-fixed": "#b7eaff",
+                        "tertiary-container": "#784815",
+                        "primary-container": "#005b71",
+                        "on-primary-fixed-variant": "#004e61",
+                        "on-tertiary-fixed-variant": "#693c08",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#d6e5ec",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#bfc8cc",
+                        "secondary-fixed-dim": "#bac9d0",
+                        "surface-tint": "#19667d",
+                        "outline": "#70787d",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#fdba7d",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-primary": "#8dd0e9",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-background min-h-screen pb-24">
+
+    <header
+        class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm transition-colors">
+        <div class="flex justify-between items-center px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <button
+                    onclick="window.location.href='index.html'"
+                    class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full active:scale-95 duration-200">arrow_back</button>
+                <span
+                    class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nico</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex gap-6 mr-6">
+                    <a class="text-[#005B71] font-bold font-headline tracking-tight" href="index.html">Explorar</a>
+                    <a class="text-slate-500 font-headline tracking-tight" href="mapa.html">Seguimiento</a>
+                    <a class="text-slate-500 font-headline tracking-tight" href="#">Seguridad</a>
+                </div>
+                <a href="profile.html"
+                    class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden active:scale-95 duration-200 cursor-pointer">
+                    <img alt="Foto de perfil del usuario" class="w-full h-full object-cover"
+                        src="imagenes/humanos/Martina.jpg" />
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 px-6 max-w-7xl mx-auto">
+
+        <section class="mb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span
+                        class="text-primary font-label text-xs font-bold uppercase tracking-[0.15em] mb-2 block">Resultados de Búsqueda</span>
+                    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary leading-tight">Plomeros
+                        <span class="text-[#2f6bff] font-light">Expertos</span></h1>
+                    <p class="text-secondary mt-2 max-w-md">Descubrí a los mejores especialistas en plomería e instalaciones hidráulicas en tu zona.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button
+                        class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-2 text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filtros
+                    </button>
+                    <button
+                        class="bg-surface-container-low px-5 py-3 rounded-full flex items-center gap-2 text-on-surface-variant font-semibold hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined text-sm">sort</span>
+                        Ordenar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+            <!-- Card 1: Roberto Méndez -->
+            <div
+                class="md:col-span-7 bg-surface-container-lowest rounded-[2rem] overflow-hidden group transition-all duration-300 hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex flex-col md:flex-row">
+                <div class="md:w-2/5 relative h-64 md:h-auto overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        alt="Plomero profesional trabajando"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjrZx0zbcj7ZsE-hnmaPZOHfhsSX3EhB8Zv7ErE1zAU9YNM-jjpXoopyMq-_X6riRpgHKaMxJ1DzvF56CnvaEZ8REh1sbSz7hTPAEXXskysWAzVprTnRf0-lefgI7HoECauXnVnWQVJ7jPegtkM2dEN-F1z4XISZMck1ka5n4PdLUbmOnqV7MO0GWJL9XfuU16bCcjt2O0uT2tG9cOs1VDeRGfQdkNfzvq7358pFJV3De7ysoGi0CGZtMX0SD3gPNYthtO6mtTY-ax" />
+                    <div
+                        class="absolute top-4 left-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="text-xs font-bold text-on-surface">4.9</span>
+                    </div>
+                </div>
+                <div class="md:w-3/5 p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span
+                                class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest">Matriculado</span>
+                            <span class="text-secondary font-label text-xs">12 años exp.</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-2">Roberto Méndez</h3>
+                        <p class="text-on-surface-variant text-sm leading-relaxed mb-6">Especialista en instalaciones hidráulicas complejas y mantenimiento preventivo para residencias modernas.</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200"></div>
+                            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-300"></div>
+                            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-400"></div>
+                            <span class="pl-4 text-xs text-secondary self-center">+48 reseñas</span>
+                        </div>
+                        <button
+                            onclick="window.location.href='detalle.html?id=roberto'"
+                            class="bg-gradient-to-br from-primary to-[#2f6bff] text-white px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 active:scale-95 transition-all">Ver perfil</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Lucía Torres -->
+            <div
+                class="md:col-span-5 bg-surface-container-lowest rounded-[2rem] overflow-hidden group transition-all duration-300 hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)] p-6 flex flex-col justify-between">
+                <div class="flex gap-6 mb-6">
+                    <div class="w-24 h-24 rounded-2xl bg-surface-container-highest overflow-hidden flex-shrink-0">
+                        <img class="w-full h-full object-cover"
+                            alt="Foto de Lucía Torres"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWN6FXoaw6vvaa7hWmtRbq7GPdOm7wtDtn24V9mC_GfynynD8sNh3G9LgIJ8Y5e7z8rDcuaT2hhvodSFnxJFHIqUDtkGrstHSO8Z3NRSMK_-bKZw0-YyuYpj1Hn-PZ_EspKUDZcPReNTyPmTk3Emg8UWHlCOfxkq7_RfA8UAym3UngG8W9diIcCiAnc8c37fruZhKddkm6VyGM0OKiPUku7Jg_LgcdRxFUhYGNukhAdhxSbMczc5JmThCzpHOH8ZQV50NZS4wTTvhA" />
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-primary">Lucía Torres</h3>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            <span class="text-[10px] font-bold text-secondary uppercase tracking-wider">Matriculada A1</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center bg-surface-container-low rounded-xl p-4 mb-6">
+                        <div class="text-center flex-1">
+                            <span
+                                class="block text-[10px] text-secondary uppercase font-bold tracking-tighter">Rating</span>
+                            <span class="text-lg font-bold text-primary">4.8</span>
+                        </div>
+                        <div class="w-px h-8 bg-outline-variant/30"></div>
+                        <div class="text-center flex-1">
+                            <span
+                                class="block text-[10px] text-secondary uppercase font-bold tracking-tighter">Experiencia</span>
+                            <span class="text-lg font-bold text-primary">8 años</span>
+                        </div>
+                    </div>
+                    <button
+                        onclick="window.location.href='detalle.html?id=lucia'"
+                        class="w-full py-4 rounded-xl border border-primary/20 text-primary font-bold hover:bg-primary/5 transition-colors active:scale-95 duration-200">Ver perfil</button>
+                </div>
+            </div>
+
+            <!-- Card 3: Carlos Ruiz -->
+            <div
+                class="md:col-span-4 bg-surface-container-lowest rounded-[2rem] overflow-hidden group transition-all duration-300 hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)]">
+                <div class="h-48 bg-primary/5 relative">
+                    <img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                        alt="Herramientas de plomería"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1yj7Na6TIqw1QSK4s6jYp2oDpQIB0Tvg53LnmJWLZpUVBsBFLx8zrRoG0AbdFtP1BNQmvniD-yHdT3hp_aR0jOD1WQd4jqFh-PuJC8gSZdakzAaSslWt7rFIi8sBs3Ntr9bcQJtwmapYQcKUhjbqO__eUQw2QH0tqW6wmOr9eqRE5glvd5DwQ9vDMhZBEUfMx_AS38upWiYpx9XiNace4Im485RXlzGVXptHv9yCfI0tEk0kRumWxOxq3QrYXSrAnzzdrb3ZGwdf5" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent"></div>
+                </div>
+                <div class="p-6 -mt-10 relative">
+                    <div class="w-16 h-16 rounded-2xl bg-white p-1 shadow-lg mb-4">
+                        <img class="w-full h-full object-cover rounded-xl"
+                            alt="Carlos Ruiz Plomero"
+                            src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=200&h=200&fit=crop&crop=face" />
+                    </div>
+                    <h3 class="text-lg font-bold text-primary">Carlos Ruiz</h3>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold">Matriculado</div>
+                        <span class="text-xs text-secondary">4.9 (128 res.)</span>
+                    </div>
+                    <button
+                        onclick="window.location.href='detalle.html?id=carlos'"
+                        class="w-full bg-surface-container-low py-3 rounded-xl text-primary font-bold hover:bg-primary hover:text-white transition-all active:scale-95 duration-200">Ver perfil</button>
+                </div>
+            </div>
+
+            <!-- Card 4: Julian Esposito -->
+            <div
+                class="md:col-span-8 bg-surface-container-lowest rounded-[2rem] overflow-hidden group transition-all duration-300 hover:shadow-[0_12px_40px_rgba(25,28,29,0.06)] flex items-stretch">
+                <div class="p-8 flex flex-col justify-between flex-1">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Disponible ahora</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-primary mb-2">Julian Esposito</h3>
+                        <p class="text-on-surface-variant text-sm max-w-sm">Especialista en emergencias de plomería 24/7 y detección de filtraciones por termografía.</p>
+                    </div>
+                    <div class="mt-8">
+                        <div class="flex gap-4 mb-4">
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-secondary font-bold">RATING</span>
+                                <span class="text-lg font-bold text-primary">4.7</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] text-secondary font-bold">AÑOS</span>
+                                <span class="text-lg font-bold text-primary">15+</span>
+                            </div>
+                        </div>
+                        <button
+                            onclick="window.location.href='detalle.html?id=julian'"
+                            class="bg-primary text-white px-8 py-3 rounded-full font-bold text-sm hover:bg-primary-container transition-all active:scale-95 duration-200">Ver perfil</button>
+                    </div>
+                </div>
+                <div class="hidden md:block w-1/3 bg-slate-100 overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        alt="Panel de caldera"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOdvdiGodRfONBL_iNlsokWJiTbuM8kgU9pZIgzDXv6N6BJ4_Nu1FP3gF0LdE6_MQY02hNM_uBEQb-bU5K9d6U7MV4m5XKX74TStn4bMF7MGWOI6na2qudeeLp4evxOrAc_abCpyaMm_uFms3d3Uy5QcIE5bJ9w5hWTYx0EQzNHg2k-t3TVzVUdUjVo65FENHdLhduk7zXXS2wluu2TVEYQjtaFrOT5lupD3Fm2RqJmyAj24RnGo9ByX3gxYHXQrWxW_FmVk_BCUke" />
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 flex justify-center">
+            <button class="group flex flex-col items-center gap-2">
+                <span class="text-[10px] font-bold text-secondary tracking-[0.2em] uppercase">Ver más resultados</span>
+                <div
+                    class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center group-hover:bg-primary-container group-hover:text-white transition-all duration-300">
+                    <span class="material-symbols-outlined">expand_more</span>
+                </div>
+            </button>
+        </div>
+    </main>
+
+    <!-- Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-6 bg-white/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-12px_40px_rgba(25,28,29,0.06)] border-t border-slate-100">
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="index.html">
+            <span class="material-symbols-outlined">explore</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Explorar</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="mapa.html">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="#">
+            <span class="material-symbols-outlined">verified_user</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguridad</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
+            href="profile.html">
+            <span class="material-symbols-outlined">person</span>
+            <span
+                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Mi Perfil</span>
+        </a>
+    </nav>
+</body>
+
+</html>
