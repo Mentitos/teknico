@@ -131,12 +131,11 @@
             <h1 class="text-4xl md:text-5xl font-extrabold text-primary tracking-tight leading-tight mb-6">
                 Expertos certificados <br /><span class="text-[#2f6bff]">para tu hogar.</span>
             </h1>
-            <form action="resultados_busqueda.html" method="GET" class="relative group">
+            <form onsubmit="event.preventDefault();" class="relative group">
                 <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                     <span class="material-symbols-outlined text-outline">search</span>
                 </div>
                 <input
-                    name="q"
                     class="w-full bg-surface-container-low border-none rounded-full py-5 pl-14 pr-6 focus:ring-2 focus:ring-primary/20 text-lg shadow-sm"
                     placeholder="¿Qué servicio necesitas hoy?" type="text" />
             </form>
@@ -169,18 +168,28 @@
                 </div>
 
                 <div onclick="window.location.href='resultados_busqueda.html?cat=gas'"
-                    class="col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col justify-between p-6 hover:bg-surface-container-high transition-colors cursor-pointer">
-                    <span class="material-symbols-outlined text-primary text-3xl">gas_meter</span>
-                    <div>
+                    class="col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col justify-between p-6 cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Gasista trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/gasista.webp" />
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-3xl relative z-10">gas_meter</span>
+                    <div class="relative z-10">
                         <h3 class="font-bold text-on-surface">Gasista Matriculado</h3>
                         <span class="text-xs font-bold text-tertiary uppercase tracking-tighter">Certificado</span>
                     </div>
                 </div>
 
                 <div onclick="window.location.href='resultados_busqueda.html?cat=locksmith'"
-                    class="col-span-1 h-48 rounded-[2rem] bg-secondary-container/30 flex flex-col justify-between p-6 hover:bg-secondary-container/50 transition-colors cursor-pointer">
-                    <span class="material-symbols-outlined text-[#004253] text-3xl">key</span>
-                    <div>
+                    class="col-span-1 h-48 rounded-[2rem] bg-secondary-container/30 flex flex-col justify-between p-6 cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Cerrajero trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/cerrajero.jpg" />
+                    </div>
+                    <span class="material-symbols-outlined text-[#004253] text-3xl relative z-10">key</span>
+                    <div class="relative z-10">
                         <h3 class="font-bold text-on-surface">Cerrajería</h3>
                         <span class="text-xs font-bold text-on-secondary-container uppercase tracking-tighter">A domicilio</span>
                     </div>
@@ -188,7 +197,7 @@
 
                 <div onclick="window.location.href='resultados_busqueda.html?cat=electrician'"
                     class="col-span-2 md:col-span-2 relative h-48 rounded-[2rem] overflow-hidden group bg-surface-variant cursor-pointer">
-                    <div class="absolute inset-0 opacity-30">
+                    <div class="absolute inset-0 opacity-40">
                         <img alt="Electricista trabajando"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" />
@@ -206,19 +215,29 @@
                 </div>
 
                 <div onclick="window.location.href='resultados_busqueda.html?cat=painter'"
-                    class="col-span-1 md:col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col items-center justify-center gap-3 p-4 text-center hover:bg-surface-container-high transition-colors cursor-pointer">
-                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm">
+                    class="col-span-1 md:col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col items-center justify-center gap-3 p-4 text-center cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Pintor trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/pintor.jpg" />
+                    </div>
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm relative z-10">
                         <span class="material-symbols-outlined text-primary">format_paint</span>
                     </div>
-                    <h3 class="font-bold text-sm">Pintura</h3>
+                    <h3 class="font-bold text-sm relative z-10 text-on-surface">Pintura</h3>
                 </div>
 
                 <div onclick="window.location.href='resultados_busqueda.html?cat=hvac'"
-                    class="col-span-1 md:col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col items-center justify-center gap-3 p-4 text-center hover:bg-surface-container-high transition-colors cursor-pointer">
-                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm">
+                    class="col-span-1 md:col-span-1 h-48 rounded-[2rem] bg-surface-container-low flex flex-col items-center justify-center gap-3 p-4 text-center cursor-pointer relative overflow-hidden group">
+                    <div class="absolute inset-0 opacity-40">
+                        <img alt="Aire acondicionado trabajando"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="imagenes/humanos/aire%20acondicionado.jpg" />
+                    </div>
+                    <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-sm relative z-10">
                         <span class="material-symbols-outlined text-primary">ac_unit</span>
                     </div>
-                    <h3 class="font-bold text-sm">HVAC / Aire Aco.</h3>
+                    <h3 class="font-bold text-sm relative z-10 text-on-surface">HVAC / Aire Aco.</h3>
                 </div>
             </div>
         </section>
@@ -233,8 +252,8 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <!-- Ficha 1: Carlos Ruiz -->
-                <div
-                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow">
+                <div onclick="window.location.href='detalle.html?id=carlos'"
+                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow cursor-pointer">
                     <div class="flex items-start gap-5">
                         <div class="relative w-28 h-28 flex-shrink-0">
                             <div class="w-full h-full rounded-xl bg-surface-container-highest overflow-hidden">
@@ -269,9 +288,9 @@
                         </div>
                     </div>
                     <div class="mt-6 flex gap-3">
-                        <button onclick="window.location.href='otrapantalla.html?id=carlos'"
+                        <button onclick="event.stopPropagation(); window.location.href='otrapantalla.html?id=carlos'"
                             class="flex-1 py-3 bg-gradient-to-r from-primary to-[#2f6bff] text-white font-bold rounded-xl active:scale-95 duration-200 text-sm">Agendar Cita</button>
-                        <button onclick="window.location.href='detalle.html?id=carlos'"
+                        <button onclick="event.stopPropagation(); window.location.href='detalle.html?id=carlos'"
                             class="px-4 bg-surface-container-low text-primary rounded-xl active:scale-95 duration-200 font-bold hover:bg-slate-200">
                             Perfil
                         </button>
@@ -279,8 +298,8 @@
                 </div>
 
                 <!-- Ficha 2: Marta Jimenez -->
-                <div
-                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow">
+                <div onclick="window.location.href='detalle.html?id=marta'"
+                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow cursor-pointer">
                     <div class="flex items-start gap-5">
                         <div class="relative w-28 h-28 flex-shrink-0">
                             <div class="w-full h-full rounded-xl bg-surface-container-highest overflow-hidden">
@@ -315,9 +334,9 @@
                         </div>
                     </div>
                     <div class="mt-6 flex gap-3">
-                        <button onclick="window.location.href='otrapantalla.html?id=marta'"
+                        <button onclick="event.stopPropagation(); window.location.href='otrapantalla.html?id=marta'"
                             class="flex-1 py-3 bg-gradient-to-r from-primary to-[#2f6bff] text-white font-bold rounded-xl active:scale-95 duration-200 text-sm">Agendar Cita</button>
-                        <button onclick="window.location.href='detalle.html?id=marta'"
+                        <button onclick="event.stopPropagation(); window.location.href='detalle.html?id=marta'"
                             class="px-4 bg-surface-container-low text-primary rounded-xl active:scale-95 duration-200 font-bold hover:bg-slate-200">
                             Perfil
                         </button>
@@ -325,8 +344,8 @@
                 </div>
 
                 <!-- Ficha 3: Ricardo Sosa -->
-                <div
-                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow">
+                <div onclick="window.location.href='detalle.html?id=ricardo'"
+                    class="bg-surface-container-lowest p-5 rounded-[2rem] shadow-[0_12px_40px_rgba(25,28,29,0.06)] hover:shadow-[0_15px_45px_rgba(25,28,29,0.12)] transition-shadow cursor-pointer">
                     <div class="flex items-start gap-5">
                         <div class="relative w-28 h-28 flex-shrink-0">
                             <div class="w-full h-full rounded-xl bg-surface-container-highest overflow-hidden">
@@ -361,9 +380,9 @@
                         </div>
                     </div>
                     <div class="mt-6 flex gap-3">
-                        <button onclick="window.location.href='otrapantalla.html?id=ricardo'"
+                        <button onclick="event.stopPropagation(); window.location.href='otrapantalla.html?id=ricardo'"
                             class="flex-1 py-3 bg-gradient-to-r from-primary to-[#2f6bff] text-white font-bold rounded-xl active:scale-95 duration-200 text-sm">Agendar Cita</button>
-                        <button onclick="window.location.href='detalle.html?id=ricardo'"
+                        <button onclick="event.stopPropagation(); window.location.href='detalle.html?id=ricardo'"
                             class="px-4 bg-surface-container-low text-primary rounded-xl active:scale-95 duration-200 font-bold hover:bg-slate-200">
                             Perfil
                         </button>
@@ -445,12 +464,6 @@
             <span class="material-symbols-outlined">calendar_today</span>
             <span
                 class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
-        </a>
-        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
-            href="#">
-            <span class="material-symbols-outlined">verified_user</span>
-            <span
-                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguridad</span>
         </a>
         <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
             href="profile.html">

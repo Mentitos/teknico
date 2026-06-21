@@ -136,7 +136,7 @@
             <div class="w-full md:w-1/3 shrink-0 flex justify-center">
                 <div class="bg-surface-container-lowest rounded-full p-2 relative inline-block shadow-md max-w-[280px]">
                     <img id="artisan-img" alt="Foto del profesional" class="w-full aspect-square object-cover rounded-full"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuKqHJfuwpzxHzhR06tlpCBRWwrsxbDn2KOQPVIftnxS9HJtiRAEw8zjyaSoBsewXLkDLCh348GFV96w9qAR4dEsZ8bfHIzndnEw-XABw0VWmr65dmkOeY0YNNAdIgmvr77hwVEP48sc_0jIe-JBebrm7cZI4JUXWnaPUGbLymFkV8VTo2hCkjfz3oiSCgGPm_dKF33EVY1TbS2pFn0BCUR5he1vSwkVJVGkOXKeKexJqwSsxMwjtmy1nIXRJLxhK6h21WlXxmLS17" />
+                        src="imagenes/humanos/gasista.webp" />
                     <div
                         class="absolute top-4 right-4 bg-white/80 backdrop-blur-md px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm border border-white/40">
                         <span class="material-symbols-outlined text-tertiary text-sm"
@@ -149,9 +149,13 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-3 mb-2">
                         <span
-                            class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-label">Verificado</span>
+                            class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-label">Matrícula Verificada</span>
                         <span id="artisan-specialty"
                             class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-label">Plomero Especialista</span>
+                        <span id="online-badge" class="hidden bg-emerald-100 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider font-label flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                            En línea
+                        </span>
                     </div>
                     <h1 id="artisan-name" class="text-4xl md:text-5xl font-headline font-extrabold text-primary tracking-tight">Roberto Méndez</h1>
                     <p id="artisan-subtitle" class="text-lg text-slate-500 mt-2 font-medium">Especialista en Instalaciones de Gas &amp; Termomecánica</p>
@@ -353,35 +357,6 @@
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    <nav
-        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-3 pb-6 bg-white/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-12px_40px_rgba(25,28,29,0.06)] border-t border-slate-100">
-        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
-            href="index.html">
-            <span class="material-symbols-outlined">explore</span>
-            <span
-                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Explorar</span>
-        </a>
-        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
-            href="mapa.html">
-            <span class="material-symbols-outlined">calendar_today</span>
-            <span
-                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
-        </a>
-        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
-            href="#">
-            <span class="material-symbols-outlined">verified_user</span>
-            <span
-                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguridad</span>
-        </a>
-        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
-            href="profile.html">
-            <span class="material-symbols-outlined">person</span>
-            <span
-                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Mi Perfil</span>
-        </a>
-    </nav>
-
     <!-- Script para dinámicamente cambiar de profesional -->
     <script>
         const PROFESSIONALS = {
@@ -389,7 +364,7 @@
                 name: "Roberto Méndez",
                 specialty: "Gasista Matriculado",
                 subtitle: "Especialista en Instalaciones de Gas & Termomecánica",
-                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDuKqHJfuwpzxHzhR06tlpCBRWwrsxbDn2KOQPVIftnxS9HJtiRAEw8zjyaSoBsewXLkDLCh348GFV96w9qAR4dEsZ8bfHIzndnEw-XABw0VWmr65dmkOeY0YNNAdIgmvr77hwVEP48sc_0jIe-JBebrm7cZI4JUXWnaPUGbLymFkV8VTo2hCkjfz3oiSCgGPm_dKF33EVY1TbS2pFn0BCUR5he1vSwkVJVGkOXKeKexJqwSsxMwjtmy1nIXRJLxhK6h21WlXxmLS17",
+                img: "imagenes/humanos/gasista.webp",
                 rating: "4.9",
                 bio: "Con más de 15 años de trayectoria en el sector, me especializo en soluciones integrales de gas y termomecánica para hogares y empresas. Mi enfoque se basa en la precisión y el cumplimiento estricto de las normas de seguridad. Cada proyecto es una oportunidad para demostrar que el oficio se eleva con profesionalismo y atención al detalle.",
                 exp: "15+ Años",
@@ -469,6 +444,14 @@
             document.getElementById('artisan-exp').innerText = data.exp;
             document.getElementById('artisan-jobs').innerText = data.jobs;
             document.getElementById('artisan-loc').innerText = data.loc;
+            
+            // Show online badge for the gasista (Roberto Méndez)
+            const onlineBadge = document.getElementById('online-badge');
+            if (id === 'roberto') {
+                onlineBadge.classList.remove('hidden');
+            } else {
+                onlineBadge.classList.add('hidden');
+            }
         }
 
         function requestService() {

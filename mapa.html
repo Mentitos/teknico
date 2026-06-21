@@ -129,6 +129,11 @@
                 <span class="w-2 h-2 bg-[#2f6bff] rounded-full animate-pulse"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-primary">Seguimiento en vivo</span>
             </div>
+            <a href="profile.html"
+                class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border-2 border-primary/10 transition-transform active:scale-95 duration-200">
+                <img alt="Foto de perfil de usuario" class="w-full h-full object-cover"
+                    src="imagenes/humanos/Martina.jpg" />
+            </a>
         </div>
     </header>
 
@@ -187,7 +192,7 @@
                             <p id="tracker-artisan-specialty" class="text-on-surface-variant text-sm font-medium">Gasista Matriculado</p>
                             <div class="flex items-center gap-1 mt-1">
                                 <span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-primary">Identidad Verificada</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-primary">Matrícula Verificada</span>
                             </div>
                         </div>
                     </div>
@@ -195,7 +200,7 @@
 
                 <div class="grid grid-cols-2 gap-4">
                     <button
-                        onclick="alert('Mensajería abierta con el técnico.')"
+                        onclick="openChat()"
                         class="group flex items-center justify-center gap-2 py-4 px-6 bg-surface-container-highest hover:bg-surface-container-high rounded-full transition-all active:scale-95 duration-200">
                         <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">chat_bubble</span>
                         <span class="text-sm font-bold text-primary uppercase tracking-tight">Mensaje</span>
@@ -242,12 +247,6 @@
                 class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguimiento</span>
         </a>
         <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
-            href="#">
-            <span class="material-symbols-outlined">verified_user</span>
-            <span
-                class="font-['Plus_Jakarta_Sans'] text-[11px] font-bold uppercase tracking-wider mt-1">Seguridad</span>
-        </a>
-        <a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#005B71] active:scale-90 transition-transform"
             href="profile.html">
             <span class="material-symbols-outlined">person</span>
             <span
@@ -255,12 +254,64 @@
         </a>
     </nav>
 
+    <!-- Chat Modal -->
+    <div id="chat-modal" class="fixed inset-0 bg-[#101d23]/40 backdrop-blur-sm z-[100] flex justify-center items-end md:items-center p-0 md:p-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white w-full md:w-[450px] h-[85vh] md:h-[600px] rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col overflow-hidden translate-y-10 transition-transform duration-300" id="chat-container">
+            <!-- Header -->
+            <div class="bg-[#004253] text-white p-4 flex items-center justify-between shadow-md">
+                <div class="flex items-center gap-3">
+                    <button onclick="closeChat()" class="text-white hover:bg-white/10 p-2 rounded-full active:scale-95 duration-200 flex items-center justify-center">
+                        <span class="material-symbols-outlined">arrow_back</span>
+                    </button>
+                    <div class="relative">
+                        <img id="tracker-artisan-avatar" class="w-10 h-10 rounded-full object-cover border border-white/20" src="" alt="Avatar del Técnico" />
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <h4 id="tracker-artisan-chat-name" class="font-bold text-base leading-none mb-1">Roberto Méndez</h4>
+                        <span class="text-xs text-emerald-400 font-medium leading-none">En línea</span>
+                    </div>
+                </div>
+                <button onclick="closeChat()" class="text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Messages List -->
+            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 bg-[#f4f7f8] flex flex-col">
+                <!-- Preloaded Message from Technician -->
+                <div class="chat-bubble-received flex flex-col max-w-[80%] self-start bg-white text-on-background px-4 py-3 rounded-2xl rounded-tl-none shadow-sm">
+                    <p class="text-sm leading-relaxed" id="tech-preloaded-msg">Hola Martina, estoy a 3 cuadras. ¿Tenés estacionamiento libre?</p>
+                    <span class="text-[10px] text-slate-400 self-end mt-1" id="tech-msg-time">13:30</span>
+                </div>
+                
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="hidden flex items-center gap-2 self-start bg-white px-4 py-3 rounded-2xl rounded-tl-none shadow-sm max-w-[80%]">
+                    <span class="text-xs text-slate-500 italic">Escribiendo</span>
+                    <span class="flex gap-1 items-center">
+                        <span class="w-1.5 h-1.5 bg-primary/60 rounded-full animate-bounce" style="animation-delay: 0.1s"></span>
+                        <span class="w-1.5 h-1.5 bg-primary/60 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                        <span class="w-1.5 h-1.5 bg-primary/60 rounded-full animate-bounce" style="animation-delay: 0.3s"></span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <form id="chat-form" onsubmit="sendMessage(event)" class="p-3 bg-white border-t border-slate-100 flex items-center gap-3">
+                <input id="chat-input" type="text" placeholder="Escribí un mensaje..." autocomplete="off" class="flex-grow bg-slate-50 border border-slate-200 rounded-full px-5 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm" />
+                <button type="submit" class="bg-gradient-to-br from-primary to-[#2f6bff] text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md active:scale-90 transition-transform duration-200 flex-shrink-0">
+                    <span class="material-symbols-outlined text-sm font-bold" style="font-variation-settings: 'FILL' 1;">send</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const TRACKER_PROFESSIONALS = {
             roberto: {
                 name: "Roberto Méndez",
                 specialty: "Gasista Matriculado",
-                img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDuKqHJfuwpzxHzhR06tlpCBRWwrsxbDn2KOQPVIftnxS9HJtiRAEw8zjyaSoBsewXLkDLCh348GFV96w9qAR4dEsZ8bfHIzndnEw-XABw0VWmr65dmkOeY0YNNAdIgmvr77hwVEP48sc_0jIe-JBebrm7cZI4JUXWnaPUGbLymFkV8VTo2hCkjfz3oiSCgGPm_dKF33EVY1TbS2pFn0BCUR5he1vSwkVJVGkOXKeKexJqwSsxMwjtmy1nIXRJLxhK6h21WlXxmLS17",
+                img: "imagenes/humanos/gasista.webp",
                 rating: "4.9"
             },
             carlos: {
@@ -304,12 +355,23 @@
             document.getElementById('tracker-artisan-specialty').innerText = data.specialty;
             document.getElementById('tracker-artisan-img').src = data.img;
             document.getElementById('tracker-artisan-avatar').src = data.img;
+            document.getElementById('tracker-artisan-chat-name').innerText = data.name;
             document.getElementById('tracker-artisan-rating').innerText = data.rating;
-            document.getElementById('call-btn-text').innerText = `Llamar a ${data.name.split(' ')[0]}`;
+            
+            // Dynamic text for preloaded message using tech's name split
+            const techFirstName = data.name.split(' ')[0];
+            document.getElementById('tech-preloaded-msg').innerText = `Hola Martina, soy ${techFirstName}. Ya estoy a unas cuadras. ¿Tenés espacio para estacionar?`;
+            
+            document.getElementById('call-btn-text').innerText = `Llamar a ${techFirstName}`;
             document.getElementById('call-btn').onclick = function() {
                 alert(`Simulando llamada a ${data.name}…`);
             };
         }
+
+        // Set dynamic time for preloaded message (2 minutes before now)
+        const now = new Date();
+        const twoMinsAgo = new Date(now.getTime() - 2 * 60 * 1000);
+        document.getElementById('tech-msg-time').innerText = twoMinsAgo.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
 
         // Simular cuenta regresiva de ETA
         let eta = 12;
@@ -322,6 +384,109 @@
                 clearInterval(etaInterval);
             }
         }, 5000); // disminuye un minuto cada 5 segundos
+
+        // Funciones del Chat
+        let automatedReplySent = false;
+        
+        function openChat() {
+            const chatModal = document.getElementById('chat-modal');
+            const chatContainer = document.getElementById('chat-container');
+            
+            chatModal.classList.remove('opacity-0', 'pointer-events-none');
+            chatModal.classList.add('opacity-100');
+            chatContainer.classList.remove('translate-y-10');
+            chatContainer.classList.add('translate-y-0');
+            
+            // Scroll to bottom
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Focus input
+            document.getElementById('chat-input').focus();
+        }
+
+        function closeChat() {
+            const chatModal = document.getElementById('chat-modal');
+            const chatContainer = document.getElementById('chat-container');
+            
+            chatModal.classList.remove('opacity-100');
+            chatModal.classList.add('opacity-0', 'pointer-events-none');
+            chatContainer.classList.remove('translate-y-0');
+            chatContainer.classList.add('translate-y-10');
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            // Add user message
+            addMessage(text, true);
+            input.value = '';
+            
+            // Scroll
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            if (!automatedReplySent) {
+                const typingIndicator = document.getElementById('typing-indicator');
+                
+                // Show typing indicator after 1.2 seconds
+                setTimeout(() => {
+                    chatMessages.appendChild(typingIndicator);
+                    typingIndicator.classList.remove('hidden');
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                // Send reply after 3 seconds total
+                setTimeout(() => {
+                    typingIndicator.classList.add('hidden');
+                    addMessage("Excelente. Llego en un instante.", false);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    automatedReplySent = true;
+                }, 3000);
+            }
+        }
+        
+        function addMessage(text, isUser) {
+            const container = document.getElementById('chat-messages');
+            const bubble = document.createElement('div');
+            
+            const time = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            
+            if (isUser) {
+                bubble.className = "flex flex-col max-w-[80%] self-end bg-[#004253] text-white px-4 py-3 rounded-2xl rounded-tr-none shadow-sm transition-all duration-300 scale-95 opacity-0";
+                bubble.innerHTML = `
+                    <p class="text-sm leading-relaxed">${escapeHtml(text)}</p>
+                    <span class="text-[10px] text-white/70 self-end mt-1">${time}</span>
+                `;
+            } else {
+                bubble.className = "flex flex-col max-w-[80%] self-start bg-white text-on-background px-4 py-3 rounded-2xl rounded-tl-none shadow-sm transition-all duration-300 scale-95 opacity-0";
+                bubble.innerHTML = `
+                    <p class="text-sm leading-relaxed">${escapeHtml(text)}</p>
+                    <span class="text-[10px] text-slate-400 self-end mt-1">${time}</span>
+                `;
+            }
+            
+            const typingIndicator = document.getElementById('typing-indicator');
+            container.insertBefore(bubble, typingIndicator);
+            
+            // Animation trigger
+            setTimeout(() => {
+                bubble.classList.remove('scale-95', 'opacity-0');
+                bubble.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        }
+        
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
     </script>
 </body>
 
