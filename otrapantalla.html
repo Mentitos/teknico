@@ -144,11 +144,15 @@
                     <div class="relative">
                         <label
                             class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2 font-label">Tipo de Servicio</label>
-                        <div
-                            class="w-full bg-surface-container-low px-4 py-3 rounded-xl flex justify-between items-center cursor-pointer">
-                            <span id="service-type-label" class="font-semibold text-primary">Plomería &amp; Instalaciones</span>
-                            <span class="material-symbols-outlined text-outline">expand_more</span>
-                        </div>
+                        <select id="service-type-select" onchange="updateServiceData()"
+                            class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-semibold text-primary focus:ring-2 focus:ring-primary/20 cursor-pointer pr-10">
+                            <option value="roberto">Gasista Matriculado</option>
+                            <option value="carlos">Plomero Especialista</option>
+                            <option value="marta">Electricista Matriculada</option>
+                            <option value="ricardo">Gasista / Calefacción</option>
+                            <option value="lucia">Plomera y Sanitarios</option>
+                            <option value="julian">Plomero Urgencias</option>
+                        </select>
                     </div>
                     <div class="relative">
                         <label
@@ -267,21 +271,35 @@
         };
 
         const urlParams = new URLSearchParams(window.location.search);
-        const id = urlParams.get('id') || 'roberto';
+        const initialId = urlParams.get('id') || 'roberto';
+        let currentId = initialId;
 
-        if (PROFESSIONALS_INFO[id]) {
-            const data = PROFESSIONALS_INFO[id];
-            document.getElementById('service-type-label').innerText = data.specialty;
-            document.getElementById('price-label').innerText = data.price;
-            document.getElementById('cost-visit').innerText = data.price;
+        // Establecer el valor inicial en el selector dropdown
+        const selectEl = document.getElementById('service-type-select');
+        if (selectEl && PROFESSIONALS_INFO[currentId]) {
+            selectEl.value = currentId;
         }
 
+        function updateServiceData() {
+            const selectedId = selectEl.value;
+            currentId = selectedId;
+            
+            if (PROFESSIONALS_INFO[selectedId]) {
+                const data = PROFESSIONALS_INFO[selectedId];
+                document.getElementById('price-label').innerText = data.price;
+                document.getElementById('cost-visit').innerText = data.price;
+            }
+        }
+
+        // Ejecutar inicialmente para sincronizar precio
+        updateServiceData();
+
         function goBack() {
-            window.location.href = `detalle.html?id=${id}`;
+            window.location.href = `detalle.html?id=${currentId}`;
         }
 
         function requestArtisan() {
-            window.location.href = `mapa.html?id=${id}`;
+            window.location.href = `mapa.html?id=${currentId}`;
         }
     </script>
 </body>

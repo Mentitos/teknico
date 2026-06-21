@@ -34,6 +34,8 @@
       border-radius: 0;
       overflow: hidden;
       position: relative;
+      clip-path: none;
+      transform: none;
     }
     #app-iframe {
       width: 100%;
@@ -42,6 +44,7 @@
       border-radius: 0;
       background: #ffffff;
       display: block;
+      clip-path: none;
     }
 
     /* Desktop/PC screen: Realistic phone mockup */
@@ -119,6 +122,8 @@
       }
       .screen {
         border-radius: 44px;
+        transform: translate3d(0, 0, 0); /* Force layer containment */
+        clip-path: inset(0 round 44px); /* Modern browser clipping */
       }
       /* Realistic diagonal glass glare */
       .screen::after {
@@ -186,6 +191,7 @@
       }
       #app-iframe {
         border-radius: 44px;
+        clip-path: inset(0 round 44px); /* Force clip inside iframe contents */
       }
     }
   </style>
