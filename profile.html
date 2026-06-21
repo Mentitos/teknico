@@ -3,13 +3,16 @@
 
 <head>
     <script>
+        if (window === window.top && window.innerWidth >= 768 && new URLSearchParams(window.location.search).get('noframe') !== 'true') {
+            window.location.href = 'index.html?page=' + encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+        }
         if (localStorage.getItem('loggedIn') !== 'true') {
             window.location.href = 'login.html';
         }
     </script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Mi Perfil — Teknico</title>
+    <title>Mi Perfil — Teknio</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
@@ -119,7 +122,7 @@
                 <button
                     onclick="window.location.href='explorar.html'"
                     class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors active:scale-95 duration-200">arrow_back</button>
-                <h1 class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nico</span></h1>
+                <h1 class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nio</span></h1>
             </div>
             <div class="flex items-center gap-3">
                 <button onclick="logout()" class="text-sm font-bold text-red-600 hover:bg-red-50 px-3 py-1.5 rounded-full transition-all">Cerrar Sesión</button>

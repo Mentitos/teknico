@@ -3,13 +3,16 @@
 
 <head>
     <script>
+        if (window === window.top && window.innerWidth >= 768 && new URLSearchParams(window.location.search).get('noframe') !== 'true') {
+            window.location.href = 'index.html?page=' + encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+        }
         if (localStorage.getItem('loggedIn') !== 'true') {
             window.location.href = 'login.html';
         }
     </script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Teknico — Expertos certificados para tu hogar</title>
+    <title>Teknio — Expertos certificados para tu hogar</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap"
         rel="stylesheet" />
@@ -115,7 +118,7 @@
             <button
                 class="material-symbols-outlined text-[#005B71] hover:bg-slate-100 p-2 rounded-full active:scale-95 duration-200">menu</button>
             <span
-                class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nico</span></span>
+                class="text-xl font-black text-[#004253] uppercase tracking-widest font-headline">tek<span class="text-[#2f6bff]">nio</span></span>
         </div>
         <div class="flex items-center gap-2">
             <a href="profile.html"
@@ -397,7 +400,7 @@
                     <div>
                         <h2 class="text-3xl font-bold mb-4">Trabajos 100% Asegurados</h2>
                         <p class="text-white/80 text-lg mb-8">Todos los servicios contratados a través de
-                            Teknico cuentan con garantía extendida y seguro de responsabilidad civil.</p>
+                            Teknio cuentan con garantía extendida y seguro de responsabilidad civil.</p>
                         <div class="flex gap-6">
                             <div class="flex flex-col items-center gap-2">
                                 <div
@@ -427,7 +430,7 @@
                             <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center">
                                 <span class="material-symbols-outlined text-tertiary">workspace_premium</span>
                             </div>
-                            <h4 class="font-bold text-lg text-white">Certificación Teknico</h4>
+                            <h4 class="font-bold text-lg text-white">Certificación Teknio</h4>
                         </div>
                         <p class="text-sm text-white/70 mb-6 font-medium">Solo el 15% de los aplicantes superan nuestro riguroso
                             proceso de validación de identidad y antecedentes técnicos.</p>

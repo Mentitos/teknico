@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teknico — App de Cliente</title>
+  <title>Teknio — App de Cliente</title>
   <style>
     /* Default: Mobile devices (no frame, full screen) */
     body {
@@ -212,9 +212,14 @@
   </div>
 
   <script>
-    // Dinámicamente cargar la página según el estado de sesión
+    // Dinámicamente cargar la página según el estado de sesión o redirección
     const iframe = document.getElementById('app-iframe');
-    if (localStorage.getItem('loggedIn') === 'true') {
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetPage = urlParams.get('page');
+    
+    if (targetPage) {
+      iframe.src = targetPage;
+    } else if (localStorage.getItem('loggedIn') === 'true') {
       iframe.src = 'explorar.html';
     } else {
       iframe.src = 'login.html';

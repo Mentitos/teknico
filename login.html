@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar sesión - Teknico</title>
+  <script>
+    if (window === window.top && window.innerWidth >= 768 && new URLSearchParams(window.location.search).get('noframe') !== 'true') {
+      window.location.href = 'index.html?page=' + encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+    }
+  </script>
+  <title>Iniciar sesión - Teknio</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -97,11 +102,11 @@
 <body>
 
   <div class="login-wrap">
-    <div class="login-logo">tek<span>nico</span></div>
+    <div class="login-logo">tek<span>nio</span></div>
     <p class="login-tag">Servicios técnicos de confianza, cerca de tu casa.</p>
 
     <div class="login-art">
-      <img src="imagenes/fsbk0.jpg" alt="Teknico">
+      <img src="imagenes/fsbk0.jpg" alt="Teknio">
     </div>
 
     <form class="login-form" onsubmit="event.preventDefault(); login();">
